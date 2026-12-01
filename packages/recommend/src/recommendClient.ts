@@ -32,7 +32,7 @@ import type {
   SearchRecommendRulesProps,
 } from '../model/clientMethodProps';
 
-export const apiClientVersion = '5.65.0';
+export const apiClientVersion = '5.65.1';
 
 function getDefaultHosts(appId: string): Host[] {
   return (

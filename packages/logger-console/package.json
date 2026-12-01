@@ -1,6 +1,6 @@
 {
   "name": "@algolia/logger-console",
-  "version": "5.65.0",
+  "version": "5.65.1",
   "description": "Promise-based log library using console log.",
   "repository": {
     "type": "git",
@@ -46,7 +46,7 @@
     "vitest": "5.1.2"
   },
   "dependencies": {
-    "@algolia/client-common": "5.65.0"
+    "@algolia/client-common": "5.65.1"
   },
   "engines": {
     "node": ">= 14.0.0"
