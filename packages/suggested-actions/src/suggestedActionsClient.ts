@@ -11,9 +11,13 @@ import type {
 } from '@algolia/client-common';
 import { createAuth, createTransporter, getAlgoliaAgent, validateRequired } from '@algolia/client-common';
 
+import type { CreateGoalParams } from '../model/createGoalParams';
 import type { CreateSuggestionParams } from '../model/createSuggestionParams';
 import type { EmptyResponse } from '../model/emptyResponse';
+import type { Goal } from '../model/goal';
+import type { ListGoalsResponse } from '../model/listGoalsResponse';
 import type { ListSuggestionsResponse } from '../model/listSuggestionsResponse';
+import type { ReplaceGoalSuggestionsResponse } from '../model/replaceGoalSuggestionsResponse';
 import type { Suggestion } from '../model/suggestion';
 
 import type {
@@ -21,10 +25,16 @@ import type {
   CustomGetProps,
   CustomPostProps,
   CustomPutProps,
+  DeleteGoalProps,
   DismissSuggestionProps,
+  GetGoalProps,
   GetSuggestionProps,
+  ListGoalSuggestionsProps,
+  ListGoalsProps,
   ListSuggestionsProps,
+  ReplaceGoalSuggestionsProps,
   UndoSuggestionDismissalProps,
+  UpdateGoalProps,
 } from '../model/clientMethodProps';
 
 export const apiClientVersion = '0.0.1-alpha.3';
@@ -116,6 +126,75 @@ export function createSuggestedActionsClient({
       } else {
         transporter.baseQueryParameters['x-algolia-api-key'] = apiKey;
       }
+    },
+
+    /**
+     * Creates a user goal for an index. An index has at most 3 user goals, shared by all its users. Past that limit, the request fails with a `400` status.
+     *
+     * Required API Key ACLs:
+     *  - editSettings
+     * @param createGoalParams - The createGoalParams object.
+     * @param requestOptions - The requestOptions to send along with the query, they will be merged with the transporter requestOptions.
+     */
+    createGoal(createGoalParams: CreateGoalParams, requestOptions?: RequestOptions): Promise<Goal> {
+      validateRequired('createGoalParams', 'createGoal', createGoalParams);
+
+      validateRequired('createGoalParams.appId', 'createGoal', createGoalParams.appId);
+      validateRequired('createGoalParams.index', 'createGoal', createGoalParams.index);
+      validateRequired('createGoalParams.originalGoal', 'createGoal', createGoalParams.originalGoal);
+      validateRequired('createGoalParams.refinedGoal', 'createGoal', createGoalParams.refinedGoal);
+      validateRequired('createGoalParams.createdBy', 'createGoal', createGoalParams.createdBy);
+
+      const requestPath = '/2/goals';
+      const headers: Headers = {};
+      const queryParameters: QueryParameters = {};
+
+      const request: Request = {
+        method: 'POST',
+        path: requestPath,
+        queryParameters,
+        headers,
+        data: createGoalParams,
+      };
+
+      return transporter.request(request, requestOptions);
+    },
+    /**
+     * Creates a user goal for an index. An index has at most 3 user goals, shared by all its users. Past that limit, the request fails with a `400` status.
+     *
+     * Resolves with the full HTTP response information: status code, headers (when the requester captures them), raw body and deserialized data. Bypasses the requests and responses caches: always performs the API call.
+     *
+     * Required API Key ACLs:
+     *  - editSettings
+     * @param createGoalParams - The createGoalParams object.
+     * @param requestOptions - The requestOptions to send along with the query, they will be merged with the transporter requestOptions.
+     * @see createGoal for the plain version.
+     */
+    createGoalWithHTTPInfo(
+      createGoalParams: CreateGoalParams,
+      requestOptions?: RequestOptions,
+    ): Promise<AlgoliaHttpResponse<Goal>> {
+      validateRequired('createGoalParams', 'createGoalWithHTTPInfo', createGoalParams);
+
+      validateRequired('createGoalParams.appId', 'createGoalWithHTTPInfo', createGoalParams.appId);
+      validateRequired('createGoalParams.index', 'createGoalWithHTTPInfo', createGoalParams.index);
+      validateRequired('createGoalParams.originalGoal', 'createGoalWithHTTPInfo', createGoalParams.originalGoal);
+      validateRequired('createGoalParams.refinedGoal', 'createGoalWithHTTPInfo', createGoalParams.refinedGoal);
+      validateRequired('createGoalParams.createdBy', 'createGoalWithHTTPInfo', createGoalParams.createdBy);
+
+      const requestPath = '/2/goals';
+      const headers: Headers = {};
+      const queryParameters: QueryParameters = {};
+
+      const request: Request = {
+        method: 'POST',
+        path: requestPath,
+        queryParameters,
+        headers,
+        data: createGoalParams,
+      };
+
+      return transporter.requestWithHttpInfo(request, requestOptions);
     },
 
     /**
@@ -414,6 +493,63 @@ export function createSuggestedActionsClient({
     },
 
     /**
+     * Deletes a user goal and unlinks its suggestions, which stay available to other goals. Default goals can\'t be deleted.
+     *
+     * Required API Key ACLs:
+     *  - editSettings
+     * @param deleteGoal - The deleteGoal object.
+     * @param deleteGoal.goalID - Unique identifier of the goal.
+     * @param requestOptions - The requestOptions to send along with the query, they will be merged with the transporter requestOptions.
+     */
+    deleteGoal({ goalID }: DeleteGoalProps, requestOptions?: RequestOptions): Promise<Goal> {
+      validateRequired('goalID', 'deleteGoal', goalID);
+
+      const requestPath = '/2/goals/{goalID}'.replace('{goalID}', encodeURIComponent(goalID));
+      const headers: Headers = {};
+      const queryParameters: QueryParameters = {};
+
+      const request: Request = {
+        method: 'DELETE',
+        path: requestPath,
+        queryParameters,
+        headers,
+      };
+
+      return transporter.request(request, requestOptions);
+    },
+    /**
+     * Deletes a user goal and unlinks its suggestions, which stay available to other goals. Default goals can\'t be deleted.
+     *
+     * Resolves with the full HTTP response information: status code, headers (when the requester captures them), raw body and deserialized data. Bypasses the requests and responses caches: always performs the API call.
+     *
+     * Required API Key ACLs:
+     *  - editSettings
+     * @param deleteGoal - The deleteGoal object.
+     * @param deleteGoal.goalID - Unique identifier of the goal.
+     * @param requestOptions - The requestOptions to send along with the query, they will be merged with the transporter requestOptions.
+     * @see deleteGoal for the plain version.
+     */
+    deleteGoalWithHTTPInfo(
+      { goalID }: DeleteGoalProps,
+      requestOptions?: RequestOptions,
+    ): Promise<AlgoliaHttpResponse<Goal>> {
+      validateRequired('goalID', 'deleteGoalWithHTTPInfo', goalID);
+
+      const requestPath = '/2/goals/{goalID}'.replace('{goalID}', encodeURIComponent(goalID));
+      const headers: Headers = {};
+      const queryParameters: QueryParameters = {};
+
+      const request: Request = {
+        method: 'DELETE',
+        path: requestPath,
+        queryParameters,
+        headers,
+      };
+
+      return transporter.requestWithHttpInfo(request, requestOptions);
+    },
+
+    /**
      * Dismisses a suggestion for a user. Until the dismissal cooldown ends, the suggestion includes `dismissedAt` in the list for that user.
      *
      * Required API Key ACLs:
@@ -492,6 +628,60 @@ export function createSuggestedActionsClient({
     },
 
     /**
+     * Retrieves a goal by its ID.
+     *
+     * Required API Key ACLs:
+     *  - settings
+     * @param getGoal - The getGoal object.
+     * @param getGoal.goalID - Unique identifier of the goal.
+     * @param requestOptions - The requestOptions to send along with the query, they will be merged with the transporter requestOptions.
+     */
+    getGoal({ goalID }: GetGoalProps, requestOptions?: RequestOptions): Promise<Goal> {
+      validateRequired('goalID', 'getGoal', goalID);
+
+      const requestPath = '/2/goals/{goalID}'.replace('{goalID}', encodeURIComponent(goalID));
+      const headers: Headers = {};
+      const queryParameters: QueryParameters = {};
+
+      const request: Request = {
+        method: 'GET',
+        path: requestPath,
+        queryParameters,
+        headers,
+      };
+
+      return transporter.request(request, requestOptions);
+    },
+    /**
+     * Retrieves a goal by its ID.
+     *
+     * Resolves with the full HTTP response information: status code, headers (when the requester captures them), raw body and deserialized data. Bypasses the requests and responses caches: always performs the API call.
+     *
+     * Required API Key ACLs:
+     *  - settings
+     * @param getGoal - The getGoal object.
+     * @param getGoal.goalID - Unique identifier of the goal.
+     * @param requestOptions - The requestOptions to send along with the query, they will be merged with the transporter requestOptions.
+     * @see getGoal for the plain version.
+     */
+    getGoalWithHTTPInfo({ goalID }: GetGoalProps, requestOptions?: RequestOptions): Promise<AlgoliaHttpResponse<Goal>> {
+      validateRequired('goalID', 'getGoalWithHTTPInfo', goalID);
+
+      const requestPath = '/2/goals/{goalID}'.replace('{goalID}', encodeURIComponent(goalID));
+      const headers: Headers = {};
+      const queryParameters: QueryParameters = {};
+
+      const request: Request = {
+        method: 'GET',
+        path: requestPath,
+        queryParameters,
+        headers,
+      };
+
+      return transporter.requestWithHttpInfo(request, requestOptions);
+    },
+
+    /**
      * Retrieves a suggestion by its ID.
      *
      * Required API Key ACLs:
@@ -543,6 +733,145 @@ export function createSuggestedActionsClient({
       );
       const headers: Headers = {};
       const queryParameters: QueryParameters = {};
+
+      const request: Request = {
+        method: 'GET',
+        path: requestPath,
+        queryParameters,
+        headers,
+      };
+
+      return transporter.requestWithHttpInfo(request, requestOptions);
+    },
+
+    /**
+     * Lists the suggestions linked to a goal.
+     *
+     * Required API Key ACLs:
+     *  - settings
+     * @param listGoalSuggestions - The listGoalSuggestions object.
+     * @param listGoalSuggestions.goalID - Unique identifier of the goal.
+     * @param requestOptions - The requestOptions to send along with the query, they will be merged with the transporter requestOptions.
+     */
+    listGoalSuggestions(
+      { goalID }: ListGoalSuggestionsProps,
+      requestOptions?: RequestOptions,
+    ): Promise<ListSuggestionsResponse> {
+      validateRequired('goalID', 'listGoalSuggestions', goalID);
+
+      const requestPath = '/2/goals/{goalID}/suggestions'.replace('{goalID}', encodeURIComponent(goalID));
+      const headers: Headers = {};
+      const queryParameters: QueryParameters = {};
+
+      const request: Request = {
+        method: 'GET',
+        path: requestPath,
+        queryParameters,
+        headers,
+      };
+
+      return transporter.request(request, requestOptions);
+    },
+    /**
+     * Lists the suggestions linked to a goal.
+     *
+     * Resolves with the full HTTP response information: status code, headers (when the requester captures them), raw body and deserialized data. Bypasses the requests and responses caches: always performs the API call.
+     *
+     * Required API Key ACLs:
+     *  - settings
+     * @param listGoalSuggestions - The listGoalSuggestions object.
+     * @param listGoalSuggestions.goalID - Unique identifier of the goal.
+     * @param requestOptions - The requestOptions to send along with the query, they will be merged with the transporter requestOptions.
+     * @see listGoalSuggestions for the plain version.
+     */
+    listGoalSuggestionsWithHTTPInfo(
+      { goalID }: ListGoalSuggestionsProps,
+      requestOptions?: RequestOptions,
+    ): Promise<AlgoliaHttpResponse<ListSuggestionsResponse>> {
+      validateRequired('goalID', 'listGoalSuggestionsWithHTTPInfo', goalID);
+
+      const requestPath = '/2/goals/{goalID}/suggestions'.replace('{goalID}', encodeURIComponent(goalID));
+      const headers: Headers = {};
+      const queryParameters: QueryParameters = {};
+
+      const request: Request = {
+        method: 'GET',
+        path: requestPath,
+        queryParameters,
+        headers,
+      };
+
+      return transporter.requestWithHttpInfo(request, requestOptions);
+    },
+
+    /**
+     * Lists the active goals of an index: its 2 default goals and up to 3 user goals.
+     *
+     * Required API Key ACLs:
+     *  - settings
+     * @param listGoals - The listGoals object.
+     * @param listGoals.appId - Algolia application ID of the goals.
+     * @param listGoals.index - Name of the index of the goals.
+     * @param requestOptions - The requestOptions to send along with the query, they will be merged with the transporter requestOptions.
+     */
+    listGoals({ appId, index }: ListGoalsProps, requestOptions?: RequestOptions): Promise<ListGoalsResponse> {
+      validateRequired('appId', 'listGoals', appId);
+
+      validateRequired('index', 'listGoals', index);
+
+      const requestPath = '/2/goals';
+      const headers: Headers = {};
+      const queryParameters: QueryParameters = {};
+
+      if (appId !== undefined) {
+        queryParameters['appId'] = appId.toString();
+      }
+
+      if (index !== undefined) {
+        queryParameters['index'] = index.toString();
+      }
+
+      const request: Request = {
+        method: 'GET',
+        path: requestPath,
+        queryParameters,
+        headers,
+      };
+
+      return transporter.request(request, requestOptions);
+    },
+    /**
+     * Lists the active goals of an index: its 2 default goals and up to 3 user goals.
+     *
+     * Resolves with the full HTTP response information: status code, headers (when the requester captures them), raw body and deserialized data. Bypasses the requests and responses caches: always performs the API call.
+     *
+     * Required API Key ACLs:
+     *  - settings
+     * @param listGoals - The listGoals object.
+     * @param listGoals.appId - Algolia application ID of the goals.
+     * @param listGoals.index - Name of the index of the goals.
+     * @param requestOptions - The requestOptions to send along with the query, they will be merged with the transporter requestOptions.
+     * @see listGoals for the plain version.
+     */
+    listGoalsWithHTTPInfo(
+      { appId, index }: ListGoalsProps,
+      requestOptions?: RequestOptions,
+    ): Promise<AlgoliaHttpResponse<ListGoalsResponse>> {
+      validateRequired('appId', 'listGoalsWithHTTPInfo', appId);
+
+      validateRequired('index', 'listGoalsWithHTTPInfo', index);
+
+      const requestPath = '/2/goals';
+      const headers: Headers = {};
+      const queryParameters: QueryParameters = {};
+
+      if (appId !== undefined) {
+        queryParameters['appId'] = appId.toString();
+      }
+
+      if (index !== undefined) {
+        queryParameters['index'] = index.toString();
+      }
 
       const request: Request = {
         method: 'GET',
@@ -653,6 +982,78 @@ export function createSuggestedActionsClient({
     },
 
     /**
+     * Replaces the suggestions linked to a goal, and records that they were just generated. The suggestions must already exist, must not be withdrawn, and must belong to the goal\'s application and index, or to no index. If one doesn\'t qualify, the request fails and nothing changes.
+     *
+     * Required API Key ACLs:
+     *  - editSettings
+     * @param replaceGoalSuggestions - The replaceGoalSuggestions object.
+     * @param replaceGoalSuggestions.goalID - Unique identifier of the goal.
+     * @param replaceGoalSuggestions.replaceGoalSuggestionsParams - The replaceGoalSuggestionsParams object.
+     * @param requestOptions - The requestOptions to send along with the query, they will be merged with the transporter requestOptions.
+     */
+    replaceGoalSuggestions(
+      { goalID, replaceGoalSuggestionsParams }: ReplaceGoalSuggestionsProps,
+      requestOptions?: RequestOptions,
+    ): Promise<ReplaceGoalSuggestionsResponse> {
+      validateRequired('goalID', 'replaceGoalSuggestions', goalID);
+
+      validateRequired('replaceGoalSuggestionsParams', 'replaceGoalSuggestions', replaceGoalSuggestionsParams);
+
+      const requestPath = '/2/goals/{goalID}/suggestions'.replace('{goalID}', encodeURIComponent(goalID));
+      const headers: Headers = {};
+      const queryParameters: QueryParameters = {};
+
+      const request: Request = {
+        method: 'PUT',
+        path: requestPath,
+        queryParameters,
+        headers,
+        data: replaceGoalSuggestionsParams,
+      };
+
+      return transporter.request(request, requestOptions);
+    },
+    /**
+     * Replaces the suggestions linked to a goal, and records that they were just generated. The suggestions must already exist, must not be withdrawn, and must belong to the goal\'s application and index, or to no index. If one doesn\'t qualify, the request fails and nothing changes.
+     *
+     * Resolves with the full HTTP response information: status code, headers (when the requester captures them), raw body and deserialized data. Bypasses the requests and responses caches: always performs the API call.
+     *
+     * Required API Key ACLs:
+     *  - editSettings
+     * @param replaceGoalSuggestions - The replaceGoalSuggestions object.
+     * @param replaceGoalSuggestions.goalID - Unique identifier of the goal.
+     * @param replaceGoalSuggestions.replaceGoalSuggestionsParams - The replaceGoalSuggestionsParams object.
+     * @param requestOptions - The requestOptions to send along with the query, they will be merged with the transporter requestOptions.
+     * @see replaceGoalSuggestions for the plain version.
+     */
+    replaceGoalSuggestionsWithHTTPInfo(
+      { goalID, replaceGoalSuggestionsParams }: ReplaceGoalSuggestionsProps,
+      requestOptions?: RequestOptions,
+    ): Promise<AlgoliaHttpResponse<ReplaceGoalSuggestionsResponse>> {
+      validateRequired('goalID', 'replaceGoalSuggestionsWithHTTPInfo', goalID);
+
+      validateRequired(
+        'replaceGoalSuggestionsParams',
+        'replaceGoalSuggestionsWithHTTPInfo',
+        replaceGoalSuggestionsParams,
+      );
+
+      const requestPath = '/2/goals/{goalID}/suggestions'.replace('{goalID}', encodeURIComponent(goalID));
+      const headers: Headers = {};
+      const queryParameters: QueryParameters = {};
+
+      const request: Request = {
+        method: 'PUT',
+        path: requestPath,
+        queryParameters,
+        headers,
+        data: replaceGoalSuggestionsParams,
+      };
+
+      return transporter.requestWithHttpInfo(request, requestOptions);
+    },
+
+    /**
      * Restores a suggestion that a user dismissed, so it\'s no longer marked as dismissed for that user.
      *
      * Required API Key ACLs:
@@ -725,6 +1126,71 @@ export function createSuggestedActionsClient({
         queryParameters,
         headers,
         data: userParams,
+      };
+
+      return transporter.requestWithHttpInfo(request, requestOptions);
+    },
+
+    /**
+     * Updates the given fields of a user goal and marks its suggestions as pending generation. Default goals can\'t be updated.
+     *
+     * Required API Key ACLs:
+     *  - editSettings
+     * @param updateGoal - The updateGoal object.
+     * @param updateGoal.goalID - Unique identifier of the goal.
+     * @param updateGoal.updateGoalParams - The updateGoalParams object.
+     * @param requestOptions - The requestOptions to send along with the query, they will be merged with the transporter requestOptions.
+     */
+    updateGoal({ goalID, updateGoalParams }: UpdateGoalProps, requestOptions?: RequestOptions): Promise<Goal> {
+      validateRequired('goalID', 'updateGoal', goalID);
+
+      validateRequired('updateGoalParams', 'updateGoal', updateGoalParams);
+
+      const requestPath = '/2/goals/{goalID}'.replace('{goalID}', encodeURIComponent(goalID));
+      const headers: Headers = {};
+      const queryParameters: QueryParameters = {};
+
+      const request: Request = {
+        method: 'PATCH',
+        path: requestPath,
+        queryParameters,
+        headers,
+        data: updateGoalParams,
+      };
+
+      return transporter.request(request, requestOptions);
+    },
+    /**
+     * Updates the given fields of a user goal and marks its suggestions as pending generation. Default goals can\'t be updated.
+     *
+     * Resolves with the full HTTP response information: status code, headers (when the requester captures them), raw body and deserialized data. Bypasses the requests and responses caches: always performs the API call.
+     *
+     * Required API Key ACLs:
+     *  - editSettings
+     * @param updateGoal - The updateGoal object.
+     * @param updateGoal.goalID - Unique identifier of the goal.
+     * @param updateGoal.updateGoalParams - The updateGoalParams object.
+     * @param requestOptions - The requestOptions to send along with the query, they will be merged with the transporter requestOptions.
+     * @see updateGoal for the plain version.
+     */
+    updateGoalWithHTTPInfo(
+      { goalID, updateGoalParams }: UpdateGoalProps,
+      requestOptions?: RequestOptions,
+    ): Promise<AlgoliaHttpResponse<Goal>> {
+      validateRequired('goalID', 'updateGoalWithHTTPInfo', goalID);
+
+      validateRequired('updateGoalParams', 'updateGoalWithHTTPInfo', updateGoalParams);
+
+      const requestPath = '/2/goals/{goalID}'.replace('{goalID}', encodeURIComponent(goalID));
+      const headers: Headers = {};
+      const queryParameters: QueryParameters = {};
+
+      const request: Request = {
+        method: 'PATCH',
+        path: requestPath,
+        queryParameters,
+        headers,
+        data: updateGoalParams,
       };
 
       return transporter.requestWithHttpInfo(request, requestOptions);

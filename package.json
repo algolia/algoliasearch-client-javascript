@@ -83,7 +83,7 @@
       },
       {
         "path": "packages/suggested-actions/dist/builds/browser.umd.js",
-        "maxSize": "6.5KB"
+        "maxSize": "7KB"
       }
     ]
   },
