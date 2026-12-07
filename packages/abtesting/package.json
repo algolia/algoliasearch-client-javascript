@@ -63,7 +63,7 @@
     "@arethetypeswrong/cli": "0.18.5",
     "@types/node": "26.6.11",
     "publint": "0.3.25",
-    "rollup": "4.68.8",
+    "rollup": "4.69.3",
     "tsup": "9.0.0",
     "typescript": "6.0.3"
   },

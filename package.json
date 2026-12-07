@@ -20,7 +20,7 @@
     "bundlewatch": "1.2.0",
     "execa": "10.2.1",
     "lerna": "9.0.7",
-    "rollup": "4.68.8",
+    "rollup": "4.69.3",
     "typescript": "6.0.3"
   },
   "bundlewatch": {
