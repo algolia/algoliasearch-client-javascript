@@ -154,6 +154,17 @@ export * from '@algolia/ingestion';
 export * from '@algolia/monitoring';
 export * from '@algolia/recommend';
 
+export { abtestingV3Client } from '@algolia/abtesting';
+export { abtestingClient } from '@algolia/client-abtesting';
+export { analyticsClient } from '@algolia/client-analytics';
+export { insightsClient } from '@algolia/client-insights';
+export { personalizationClient } from '@algolia/client-personalization';
+export { querySuggestionsClient } from '@algolia/client-query-suggestions';
+export { searchClient } from '@algolia/client-search';
+export { ingestionClient, isOnDemandTrigger, isScheduleTrigger, isSubscriptionTrigger } from '@algolia/ingestion';
+export { monitoringClient } from '@algolia/monitoring';
+export { recommendClient } from '@algolia/recommend';
+
 export type Region =
   | AbtestingRegion
   | AbtestingV3Region

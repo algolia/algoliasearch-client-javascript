@@ -1,3 +1,5 @@
+import { createRequire } from 'node:module';
+
 import { expect, test, vi } from 'vitest';
 
 import type { EndRequest, Requester } from '../../client-common/src/types';
@@ -24,6 +26,17 @@ test('forwards node search helpers', () => {
     client.getSecuredApiKeyRemainingValidity({ securedApiKey: resp });
   }).not.toThrow();
 });
+
+// runs on the built `dist` files, because the bundler can drop exports from the ESM output only
+test.each(['node', 'browser', 'fetch', 'worker'])(
+  'the %s ESM build has the same exports as the CJS build',
+  async (build) => {
+    const esm = await import(`../dist/${build}.js`);
+    const cjs = createRequire(import.meta.url)('../dist/node.cjs');
+
+    expect(Object.keys(esm).sort()).toEqual(Object.keys(cjs).sort());
+  },
+);
 
 function createRecordingRequester(): { requester: Requester; requests: EndRequest[] } {
   const requests: EndRequest[] = [];
