@@ -9,4 +9,9 @@ export type CompositionRunSearchResponse = Record<string, any> & {
   objectID: string;
 
   appliedRules?: Array<CompositionRunAppliedRules> | undefined;
+
+  /**
+   * Number of inner queries from the composition run that contributed to billing. It is not the direct amount of search requests billed but is used to calculate that value.
+   */
+  nbInnerQueries?: number | undefined;
 };

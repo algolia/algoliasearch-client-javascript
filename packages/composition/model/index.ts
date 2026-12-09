@@ -26,6 +26,7 @@ export * from './compositionBaseSearchResponse';
 export * from './compositionBehavior';
 export * from './compositionIdRankingInfo';
 export * from './compositionInjectionBehavior';
+export * from './compositionMetadata';
 export * from './compositionMultifeedBehavior';
 export * from './compositionRankingInfo';
 export * from './compositionRule';
