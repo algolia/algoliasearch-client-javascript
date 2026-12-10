@@ -5,4 +5,9 @@
  */
 export type TaskResponse = {
   output: { [key: string]: any };
+
+  /**
+   * Only for a decision task: the probability behind each output field. A number for a boolean field, and one number per option for a choice field.
+   */
+  probabilities?: { [key: string]: any } | null | undefined;
 };

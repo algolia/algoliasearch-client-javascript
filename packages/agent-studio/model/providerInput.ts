@@ -9,7 +9,7 @@ import type { OpenAIProviderInput } from './openAIProviderInput';
 import type { VertexAIProviderInput } from './vertexAIProviderInput';
 import type { XAIProviderInput } from './xAIProviderInput';
 
-export type ProviderInputNullable =
+export type ProviderInput =
   | OpenAIProviderInput
   | AzureOpenAIProviderInput
   | OpenAICompatibleProviderInput

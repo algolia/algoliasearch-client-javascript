@@ -2,6 +2,7 @@
 
 import type { BooleanParam } from './booleanParam';
 import type { FacetsParam } from './facetsParam';
+import type { FiltersParam } from './filtersParam';
 import type { NumberParam } from './numberParam';
 import type { StringArrayParam } from './stringArrayParam';
 import type { TextParam } from './textParam';
@@ -25,4 +26,6 @@ export type IndexSearchParameters = {
   facets?: FacetsParam | null | undefined;
 
   custom?: { [key: string]: any } | null | undefined;
+
+  filters?: FiltersParam | null | undefined;
 };
