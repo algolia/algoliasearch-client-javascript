@@ -52,7 +52,7 @@ import type {
   WaitForCompositionTaskOptions,
 } from '../model/clientMethodProps';
 
-export const apiClientVersion = '1.40.1';
+export const apiClientVersion = '1.41.0';
 
 function getDefaultHosts(appId: string): Host[] {
   return (

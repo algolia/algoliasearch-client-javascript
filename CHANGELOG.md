@@ -1,3 +1,15 @@
+## [5.66.0](https://github.com/algolia/algoliasearch-client-javascript/compare/5.65.1...5.66.0)
+
+- [e797814d2f](https://github.com/algolia/api-clients-automation/commit/e797814d2f) feat(specs): add goals operations to the suggested-actions API ([#7473](https://github.com/algolia/api-clients-automation/pull/7473)) by [@kennyh-alg](https://github.com/kennyh-alg/)
+- [24c4755109](https://github.com/algolia/api-clients-automation/commit/24c4755109) chore(deps): dependencies 2026-12-07 ([#7474](https://github.com/algolia/api-clients-automation/pull/7474)) by [@algolia-api-clients-automation-bot[bot]](https://github.com/apps/algolia-api-clients-automation-bot)
+- [048db93a69](https://github.com/algolia/api-clients-automation/commit/048db93a69) fix(specs): clarify attributesForFaceting modifiers ([#7517](https://github.com/algolia/api-clients-automation/pull/7517)) by [@kai687](https://github.com/kai687/)
+- [baf21e0ddb](https://github.com/algolia/api-clients-automation/commit/baf21e0ddb) feat(specs): add nbInnerQueries to Composition Get, List, and Run responses ([#7515](https://github.com/algolia/api-clients-automation/pull/7515)) by [@gavinwade12](https://github.com/gavinwade12/)
+- [a304d84770](https://github.com/algolia/api-clients-automation/commit/a304d84770) fix(javascript): export the API clients from the algoliasearch ESM builds ([#7504](https://github.com/algolia/api-clients-automation/pull/7504)) by [@imssurya](https://github.com/imssurya/)
+- [f996346969](https://github.com/algolia/api-clients-automation/commit/f996346969) feat(specs): add `excludeContexts` property to rule condition schema ([#7459](https://github.com/algolia/api-clients-automation/pull/7459)) by [@princess-myra](https://github.com/princess-myra/)
+- [79f93a4ba6](https://github.com/algolia/api-clients-automation/commit/79f93a4ba6) feat(specs): add recommended-for-you to getRecommendations ([#7518](https://github.com/algolia/api-clients-automation/pull/7518)) by [@raed667](https://github.com/raed667/)
+- [2101ba4dfe](https://github.com/algolia/api-clients-automation/commit/2101ba4dfe) chore(deps): bump cross-spawn and brace-expansion lockfiles ([#7521](https://github.com/algolia/api-clients-automation/pull/7521)) by [@Fluf22](https://github.com/Fluf22/)
+- [b17c37cf84](https://github.com/algolia/api-clients-automation/commit/b17c37cf84) fix(specs): sync agent-studio OpenAPI from conversational-ai ([#7468](https://github.com/algolia/api-clients-automation/pull/7468)) by [@algolia-api-clients-automation-bot[bot]](https://github.com/apps/algolia-api-clients-automation-bot)
+
 ## [5.65.1](https://github.com/algolia/algoliasearch-client-javascript/compare/5.65.0...5.65.1)
 
 - [9b61f611bc](https://github.com/algolia/api-clients-automation/commit/9b61f611bc) fix(specs): sync agent-studio OpenAPI from conversational-ai ([#7132](https://github.com/algolia/api-clients-automation/pull/7132)) by [@algolia-api-clients-automation-bot[bot]](https://github.com/apps/algolia-api-clients-automation-bot)
