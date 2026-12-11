@@ -43,4 +43,19 @@ export type RecommendedForYouQueryParameters = {
    * Tags to apply to the query for [segmenting analytics data](https://www.algolia.com/doc/guides/search-analytics/guides/segments).
    */
   analyticsTags?: Array<string> | undefined;
+
+  /**
+   * Whether to enable rules.
+   */
+  enableRules?: boolean | undefined;
+
+  /**
+   * Assigns a rule context to the search query. [Rule contexts](https://www.algolia.com/doc/guides/managing-results/rules/rules-overview/how-to/customize-search-results-by-platform/#assign-context) are strings that you can use to trigger matching rules.
+   */
+  ruleContexts?: Array<string> | undefined;
+
+  /**
+   * Whether the search response should include detailed ranking information.
+   */
+  getRankingInfo?: boolean | undefined;
 };
