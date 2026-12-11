@@ -1,5 +1,5 @@
 {
-  "version": "5.66.0",
+  "version": "5.67.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/algolia/algoliasearch-client-javascript.git"
@@ -84,23 +84,23 @@
     "lite.d.ts"
   ],
   "dependencies": {
-    "@algolia/abtesting": "1.32.0",
-    "@algolia/client-abtesting": "5.66.0",
-    "@algolia/client-analytics": "5.66.0",
-    "@algolia/client-common": "5.66.0",
-    "@algolia/client-insights": "5.66.0",
-    "@algolia/client-personalization": "5.66.0",
-    "@algolia/client-query-suggestions": "5.66.0",
-    "@algolia/client-search": "5.66.0",
-    "@algolia/ingestion": "1.66.0",
-    "@algolia/monitoring": "1.66.0",
-    "@algolia/recommend": "5.66.0",
-    "@algolia/requester-browser-xhr": "5.66.0",
-    "@algolia/requester-fetch": "5.66.0",
-    "@algolia/requester-node-http": "5.66.0"
+    "@algolia/abtesting": "1.33.0",
+    "@algolia/client-abtesting": "5.67.0",
+    "@algolia/client-analytics": "5.67.0",
+    "@algolia/client-common": "5.67.0",
+    "@algolia/client-insights": "5.67.0",
+    "@algolia/client-personalization": "5.67.0",
+    "@algolia/client-query-suggestions": "5.67.0",
+    "@algolia/client-search": "5.67.0",
+    "@algolia/ingestion": "1.67.0",
+    "@algolia/monitoring": "1.67.0",
+    "@algolia/recommend": "5.67.0",
+    "@algolia/requester-browser-xhr": "5.67.0",
+    "@algolia/requester-fetch": "5.67.0",
+    "@algolia/requester-node-http": "5.67.0"
   },
   "devDependencies": {
-    "@algolia/requester-testing": "5.66.0",
+    "@algolia/requester-testing": "5.67.0",
     "@arethetypeswrong/cli": "0.18.5",
     "@cloudflare/vitest-plugin": "1.10.3",
     "@cloudflare/workers-types": "5.20261202.1",

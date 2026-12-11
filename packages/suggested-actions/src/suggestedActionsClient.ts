@@ -37,7 +37,7 @@ import type {
   UpdateGoalProps,
 } from '../model/clientMethodProps';
 
-export const apiClientVersion = '0.0.1-alpha.4';
+export const apiClientVersion = '0.0.1-alpha.5';
 
 export const REGIONS = ['eu', 'us'] as const;
 export type Region = (typeof REGIONS)[number];

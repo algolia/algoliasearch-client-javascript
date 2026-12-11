@@ -134,7 +134,7 @@ import type {
 
 import type { BatchRequest } from '../model/batchRequest';
 
-export const apiClientVersion = '5.66.0';
+export const apiClientVersion = '5.67.0';
 
 function getDefaultHosts(appId: string): Host[] {
   return (
