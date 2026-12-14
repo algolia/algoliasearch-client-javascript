@@ -130,7 +130,7 @@ export function createAgentStudioClient({
       version: apiClientVersion,
     }),
     baseHeaders: {
-      'content-type': 'text/plain',
+      'content-type': 'application/json',
       ...auth.headers(),
       ...options.baseHeaders,
     },
