@@ -2,8 +2,10 @@
 
 import type { CompositionInjectionBehavior } from './compositionInjectionBehavior';
 import type { CompositionMultifeedBehavior } from './compositionMultifeedBehavior';
+import type { CompositionPassthroughBehavior } from './compositionPassthroughBehavior';
 
 /**
- * An object containing either an `injection` or `multifeed` behavior schema, but not both.
+ * An object containing exactly one `injection`, `multifeed`, or `passthrough` behavior schema.
  */
-export type CompositionBehavior = CompositionInjectionBehavior | CompositionMultifeedBehavior;
+export type CompositionBehavior =
+  CompositionInjectionBehavior | CompositionMultifeedBehavior | CompositionPassthroughBehavior;
