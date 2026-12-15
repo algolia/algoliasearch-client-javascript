@@ -1,3 +1,9 @@
+## [5.68.0](https://github.com/algolia/algoliasearch-client-javascript/compare/5.67.0...5.68.0)
+
+- [90ecefd470](https://github.com/algolia/api-clients-automation/commit/90ecefd470) fix(javascript): send application/json content-type in agent-studio client ([#7563](https://github.com/algolia/api-clients-automation/pull/7563)) by [@Fluf22](https://github.com/Fluf22/)
+- [cd3ea5e44b](https://github.com/algolia/api-clients-automation/commit/cd3ea5e44b) feat(specs): support passthrough composition feeds ([#7522](https://github.com/algolia/api-clients-automation/pull/7522)) by [@ben-kalmus](https://github.com/ben-kalmus/)
+- [9c0b2809bc](https://github.com/algolia/api-clients-automation/commit/9c0b2809bc) chore(deps): dependencies 2026-12-14 ([#7532](https://github.com/algolia/api-clients-automation/pull/7532)) by [@algolia-api-clients-automation-bot[bot]](https://github.com/apps/algolia-api-clients-automation-bot)
+
 ## [5.67.0](https://github.com/algolia/algoliasearch-client-javascript/compare/5.66.0...5.67.0)
 
 - [78311699d2](https://github.com/algolia/api-clients-automation/commit/78311699d2) feat(specs): allow rules and getRankingInfo in recommended-for-you ([#7531](https://github.com/algolia/api-clients-automation/pull/7531)) by [@raed667](https://github.com/raed667/)
