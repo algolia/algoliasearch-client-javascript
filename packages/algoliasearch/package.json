@@ -102,15 +102,15 @@
   "devDependencies": {
     "@algolia/requester-testing": "5.67.0",
     "@arethetypeswrong/cli": "0.18.5",
-    "@cloudflare/vitest-plugin": "1.10.3",
-    "@cloudflare/workers-types": "5.20261202.1",
-    "@types/node": "26.6.11",
-    "jsdom": "31.0.1",
+    "@cloudflare/vitest-plugin": "1.11.3",
+    "@cloudflare/workers-types": "5.20261209.1",
+    "@types/node": "26.6.12",
+    "jsdom": "31.2.0",
     "publint": "0.3.25",
-    "rollup": "4.69.3",
+    "rollup": "4.70.2",
     "tsup": "9.0.0",
     "typescript": "6.0.3",
-    "vite": "8.4.1",
+    "vite": "8.4.2",
     "vitest": "5.1.2"
   },
   "engines": {

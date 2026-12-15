@@ -61,9 +61,9 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "publint": "0.3.25",
-    "rollup": "4.69.3",
+    "rollup": "4.70.2",
     "tsup": "9.0.0",
     "typescript": "6.0.3"
   },
