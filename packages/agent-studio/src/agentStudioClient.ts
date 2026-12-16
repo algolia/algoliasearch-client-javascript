@@ -1970,10 +1970,11 @@ export function createAgentStudioClient({
      * @param exportConversations.startDate - Filter conversations created after this date (format: YYYY-MM-DD).
      * @param exportConversations.endDate - Filter conversations created before this date (format: YYYY-MM-DD).
      * @param exportConversations.ephemeral - Filter by ephemeral (not retained) conversations; omit to include both.
+     * @param exportConversations.xAlgoliaSecureUserToken - The X-Algolia-Secure-User-Token.
      * @param requestOptions - The requestOptions to send along with the query, they will be merged with the transporter requestOptions.
      */
     exportConversations(
-      { agentId, startDate, endDate, ephemeral }: ExportConversationsProps,
+      { agentId, startDate, endDate, ephemeral, xAlgoliaSecureUserToken }: ExportConversationsProps,
       requestOptions?: RequestOptions,
     ): Promise<Array<ConversationFullResponse>> {
       validateRequired('agentId', 'exportConversations', agentId);
@@ -1997,6 +1998,10 @@ export function createAgentStudioClient({
         queryParameters['ephemeral'] = ephemeral.toString();
       }
 
+      if (xAlgoliaSecureUserToken !== undefined) {
+        headers['X-Algolia-Secure-User-Token'] = xAlgoliaSecureUserToken.toString();
+      }
+
       const request: Request = {
         method: 'GET',
         path: requestPath,
@@ -2018,11 +2023,12 @@ export function createAgentStudioClient({
      * @param exportConversations.startDate - Filter conversations created after this date (format: YYYY-MM-DD).
      * @param exportConversations.endDate - Filter conversations created before this date (format: YYYY-MM-DD).
      * @param exportConversations.ephemeral - Filter by ephemeral (not retained) conversations; omit to include both.
+     * @param exportConversations.xAlgoliaSecureUserToken - The X-Algolia-Secure-User-Token.
      * @param requestOptions - The requestOptions to send along with the query, they will be merged with the transporter requestOptions.
      * @see exportConversations for the plain version.
      */
     exportConversationsWithHTTPInfo(
-      { agentId, startDate, endDate, ephemeral }: ExportConversationsProps,
+      { agentId, startDate, endDate, ephemeral, xAlgoliaSecureUserToken }: ExportConversationsProps,
       requestOptions?: RequestOptions,
     ): Promise<AlgoliaHttpResponse<Array<ConversationFullResponse>>> {
       validateRequired('agentId', 'exportConversationsWithHTTPInfo', agentId);
@@ -2044,6 +2050,10 @@ export function createAgentStudioClient({
 
       if (ephemeral !== undefined) {
         queryParameters['ephemeral'] = ephemeral.toString();
+      }
+
+      if (xAlgoliaSecureUserToken !== undefined) {
+        headers['X-Algolia-Secure-User-Token'] = xAlgoliaSecureUserToken.toString();
       }
 
       const request: Request = {

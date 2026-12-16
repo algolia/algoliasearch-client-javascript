@@ -4,6 +4,7 @@ import type { GuardrailOutcome } from './guardrailOutcome';
 import type { MessageEvent } from './messageEvent';
 import type { MessagePart } from './messagePart';
 import type { MessageRole } from './messageRole';
+import type { PromptShortcutResponse } from './promptShortcutResponse';
 
 /**
  * Response model for a message.
@@ -42,4 +43,6 @@ export type MessageResponse = {
   guardrail?: GuardrailOutcome | null | undefined;
 
   metadata?: { [key: string]: any } | null | undefined;
+
+  promptShortcut?: PromptShortcutResponse | null | undefined;
 };

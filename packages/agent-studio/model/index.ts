@@ -112,6 +112,7 @@ export * from './paginatedConversationsResponse';
 export * from './paginatedProviderAuthenticationsResponse';
 export * from './paginatedSecretKeysResponse';
 export * from './paginationMetadata';
+export * from './promptShortcutResponse';
 export * from './providerAuthenticationCreate';
 export * from './providerAuthenticationPatch';
 export * from './providerAuthenticationResponse';

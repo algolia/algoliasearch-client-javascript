@@ -279,6 +279,10 @@ export type ExportConversationsProps = {
    * Filter by ephemeral (not retained) conversations; omit to include both.
    */
   ephemeral?: boolean | undefined;
+  /**
+   * The X-Algolia-Secure-User-Token.
+   */
+  xAlgoliaSecureUserToken?: string | undefined;
 };
 
 /**
